@@ -874,3 +874,588 @@ button {
         flex-direction: column;
     }
 }
+
+/* =========================================
+   RESPONSIVE UPDATE - TABLET & MOBILE
+   Tambahkan di PALING BAWAH style.css
+========================================= */
+
+/* Mencegah halaman melebar ke samping */
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    width: min(1150px, 90%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* TABLET */
+@media screen and (max-width: 1024px) {
+
+    .nav-menu {
+        gap: 12px;
+    }
+
+    .nav-menu a {
+        font-size: 11px;
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mountain-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hobbies-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 8vw, 85px);
+    }
+}
+
+/* MOBILE & TABLET KECIL */
+@media screen and (max-width: 768px) {
+
+    /* GLOBAL */
+    .container {
+        width: 90%;
+    }
+
+    .section {
+        padding: 70px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading > span {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        height: 68px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+        margin-right: 12px;
+        font-size: 25px;
+    }
+
+    .language-switch {
+        gap: 5px;
+    }
+
+    .lang-btn {
+        font-size: 11px;
+        padding: 8px 3px;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 15px 5% 25px;
+        background: rgba(24, 37, 30, 0.98);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: calc(100vh - 68px);
+        overflow-y: auto;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        list-style: none;
+    }
+
+    .nav-menu a {
+        display: block;
+        width: 100%;
+        padding: 12px 5px;
+        font-size: 14px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 90svh;
+        min-height: 90vh;
+        background-position: center;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(13, 29, 23, 0.88),
+            rgba(13, 29, 23, 0.58)
+        );
+    }
+
+    .hero-content {
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
+
+    .hero-subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 10vw, 65px);
+        line-height: 1.1;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        max-width: 450px;
+        margin: 20px 0 25px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        max-width: 280px;
+    }
+
+    .hero-buttons .btn {
+        text-align: center;
+        width: 100%;
+        padding: 13px 15px;
+    }
+
+    .hero-bottom {
+        bottom: 22px;
+        width: 90%;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        gap: 10px;
+    }
+
+    .scroll-line {
+        width: 35px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image img {
+        height: 380px;
+        border-radius: 5px;
+    }
+
+    .about-text h3 {
+        font-size: 26px;
+    }
+
+    .about-text p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .personal-info {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .personal-info strong {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .skill-card {
+        padding: 22px 17px;
+    }
+
+    .skill-icon {
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+        font-size: 15px;
+    }
+
+    .skill-card p {
+        font-size: 12px;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .project-card {
+        width: 100%;
+    }
+
+    .project-card img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+    }
+
+    .project-content {
+        padding: 22px;
+    }
+
+    .project-content h3 {
+        font-size: 21px;
+    }
+
+    /* EXPERIENCE */
+    .experience-card {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 25px 22px;
+    }
+
+    .experience-details h3 {
+        font-size: 23px;
+    }
+
+    .experience-details > p:not(.experience-role) {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .experience-tags {
+        gap: 7px;
+    }
+
+    /* MOUNTAIN JOURNEY */
+    .mountain-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .mountain-card {
+        height: 250px;
+    }
+
+    .mountain-info {
+        bottom: 15px;
+        left: 15px;
+    }
+
+    .mountain-info h3 {
+        font-size: 18px;
+    }
+
+    .mountain-info span {
+        font-size: 10px;
+    }
+
+    .journey-quote {
+        margin-top: 45px;
+    }
+
+    .journey-quote h3 {
+        font-size: 25px;
+    }
+
+    /* HOBBIES */
+    .hobbies-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .hobby-card {
+        height: 280px;
+    }
+
+    .hobby-overlay {
+        left: 20px;
+        bottom: 20px;
+    }
+
+    /* CONTACT */
+    .contact-content h3 {
+        font-size: 27px;
+    }
+
+    .contact-content p {
+        font-size: 13px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .contact-links .btn {
+        text-align: center;
+        width: 100%;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding: 35px 0;
+    }
+
+    .footer p {
+        font-size: 11px;
+    }
+
+    /* BACK TO TOP */
+    #backToTop {
+        width: 40px;
+        height: 40px;
+        bottom: 18px;
+        right: 15px;
+    }
+}
+
+/* HP KECIL */
+@media screen and (max-width: 480px) {
+
+    .container {
+        width: 88%;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 29px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        height: 65px;
+    }
+
+    .menu-toggle {
+        font-size: 23px;
+        margin-right: 8px;
+    }
+
+    .nav-menu {
+        top: 65px;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 85vh;
+        min-height: 85svh;
+    }
+
+    .hero-content {
+        padding-top: 90px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .hero-bottom {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    /* ABOUT */
+    .about-image img {
+        height: 300px;
+    }
+
+    .about-text h3 {
+        font-size: 23px;
+    }
+
+    .personal-info {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 10px;
+    }
+
+    .personal-info strong {
+        font-size: 11px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .skill-card {
+        padding: 23px;
+    }
+
+    /* PROJECTS */
+    .project-card img {
+        height: 200px;
+    }
+
+    .project-content {
+        padding: 18px;
+    }
+
+    .project-content h3 {
+        font-size: 19px;
+    }
+
+    /* EXPERIENCE */
+    .experience-card {
+        padding: 22px 18px;
+    }
+
+    .experience-details h3 {
+        font-size: 21px;
+    }
+
+    /* MOUNTAINS */
+    .mountain-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .mountain-card {
+        height: 260px;
+    }
+
+    .mountain-info h3 {
+        font-size: 21px;
+    }
+
+    .journey-quote h3 {
+        font-size: 22px;
+    }
+
+    /* HOBBIES */
+    .hobby-card {
+        height: 250px;
+    }
+
+    .hobby-overlay h3 {
+        font-size: 23px;
+    }
+
+    /* CONTACT */
+    .contact-content h3 {
+        font-size: 25px;
+    }
+
+    /* FOOTER */
+    .copyright {
+        line-height: 1.8;
+    }
+}
+
+/* HP SANGAT KECIL */
+@media screen and (max-width: 360px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .personal-info {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons {
+        max-width: 100%;
+    }
+
+    .mountain-card {
+        height: 230px;
+    }
+}
+
+/* ANIMASI LEBIH NYAMAN DI PERANGKAT MOBILE */
+@media (hover: none) {
+
+    .project-card:hover,
+    .skill-card:hover {
+        transform: none;
+    }
+
+    .mountain-card:hover img,
+    .hobby-card:hover img,
+    .project-card:hover img {
+        transform: none;
+    }
+}
+
+/* AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
