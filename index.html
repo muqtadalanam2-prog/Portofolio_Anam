@@ -1,129 +1,430 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Portofolio digital Muhammad Muqtadal Anam — calon Network Technician.">
-<title>M. Muqtadal Anam | Space Portfolio</title>
-<style>
-:root{--bg:#070b1b;--panel:rgba(17,25,52,.76);--panel2:#111b38;--text:#edf3ff;--muted:#a9b8d7;--cyan:#70e7ff;--violet:#a58bff;--pink:#ff8bd1;--line:rgba(133,167,255,.2);--shadow:0 18px 50px rgba(0,0,0,.35)}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 15% 5%,#17214d 0,transparent 38%),radial-gradient(ellipse at 85% 22%,#301b56 0,transparent 35%),linear-gradient(180deg,#060918,#0a1025 45%,#070b1b);line-height:1.65;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.55;background-image:radial-gradient(1px 1px at 8% 16%,white 99%,transparent),radial-gradient(1px 1px at 26% 70%,#b9d6ff 99%,transparent),radial-gradient(2px 2px at 44% 28%,white 99%,transparent),radial-gradient(1px 1px at 63% 80%,white 99%,transparent),radial-gradient(1px 1px at 82% 44%,#c9aaff 99%,transparent),radial-gradient(2px 2px at 91% 9%,white 99%,transparent);background-size:330px 250px}
-a{color:var(--cyan);text-decoration:none}a:hover{color:white}
-.container{width:min(1100px,92%);margin:auto}
-nav{position:sticky;top:0;z-index:20;background:rgba(5,9,24,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
-.logo{font-weight:800;letter-spacing:.06em;color:white}.logo span{color:var(--cyan)}
-.nav-links{display:flex;gap:18px;align-items:center;font-size:.9rem}
-.nav-links a{color:var(--muted)}.nav-links a:hover{color:var(--cyan)}
-button,.btn{border:1px solid rgba(27, 100, 114, 0.45);background:linear-gradient(120deg,rgba(112,231,255,.14),rgba(165,139,255,.17));color:white;padding:10px 15px;border-radius:999px;font-weight:700;cursor:pointer;display:inline-block}
-button:hover,.btn:hover{transform:translateY(-1px);box-shadow:0 0 20px rgba(112,231,255,.15)}
-.hero{min-height:80vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:32px;padding:70px 0 55px}
-.eyebrow{color:var(--cyan);letter-spacing:.17em;text-transform:uppercase;font-size:.78rem;font-weight:800}
-h1{font-size:clamp(2.4rem,6vw,5rem);line-height:1.05;margin:.25em 0;background:linear-gradient(100deg,#fff,#9c5050 45%,#c5a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h2{font-size:clamp(1.1rem,2vw,1.5rem);font-weight:500;color:#d8e5ff}
-.hero p{color:var(--muted);max-width:650px}
-.hero-visual{height:340px;display:grid;place-items:center;position:relative}
-.orbit{width:260px;height:260px;border:1px solid rgba(160,179,255,.28);border-radius:50%;position:absolute;transform:rotate(-25deg)}
-.orbit:after{content:"";position:absolute;width:12px;height:12px;background:var(--cyan);border-radius:50%;top:10px;left:52px;box-shadow:0 0 22px var(--cyan)}
-.planet{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#a7f4ff,#4e6bc2 40%,#25275c 72%,#12152f);box-shadow:inset -24px -22px 40px #090b21,0 0 45px rgba(111,154,255,.28);position:relative}
-.planet:before{content:"";position:absolute;width:240px;height:54px;border:12px solid rgba(185,163,255,.55);border-left-color:rgba(111,231,255,.35);border-right-color:rgba(255,139,209,.35);border-radius:50%;transform:rotate(-24deg);left:-30px;top:64px}
-.planet:after{content:"";position:absolute;inset:26px 60px;background:rgba(255,255,255,.06);border-radius:50%;filter:blur(9px)}
-section{padding:60px 0}
-.section-head{margin-bottom:24px}
-.section-head h2{font-size:clamp(1.7rem,3vw,2.5rem);margin:5px 0}
-.section-head p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
-.card h3{margin:0 0 8px;color:#f4f7ff}.card p{color:var(--muted);margin:.45em 0}
-.skill-list{display:grid;gap:13px}
-.skill{display:grid;grid-template-columns:1fr auto;gap:7px}
-.skillbar{grid-column:1/-1;height:7px;border-radius:20px;background:#202b4c;overflow:hidden}
-.skillbar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:20px}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:#c9d8f6;font-size:.78rem;margin:3px}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.project-card{padding:0;overflow:hidden}
-.project-image{height:180px;background:radial-gradient(circle at 70% 35%,#5a54a7 0,transparent 25%),radial-gradient(circle at 25% 60%,#1d5c86 0,transparent 30%),linear-gradient(135deg,#111a3b,#070c20);display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative}
-.project-image:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:linear-gradient(145deg,#92d9ff,#5c5cba 55%,#1b2048);box-shadow:0 0 30px #5a7ad366}
-.project-image .placeholder{z-index:1;background:rgba(4,8,20,.7);padding:7px 12px;border-radius:30px;font-size:.75rem;color:#d5e8ff;border:1px dashed #8ab5ff}
-.project-body{padding:20px}
-.project-body h3{font-size:1.05rem}
-.project-body .meta{font-size:.8rem;color:#9db4dc}
-.project-body details{margin-top:12px;color:var(--muted)}
-.project-body summary{cursor:pointer;color:var(--cyan)}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-.hobby-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.hobby-card{overflow:hidden;padding:0}
-.hobby-photo{height:210px;display:grid;place-items:center;background:linear-gradient(135deg,#15264a,#18203a);border-bottom:1px solid var(--line);position:relative}
-.hobby-photo:before{content:"";position:absolute;inset:22px;border:1px dashed rgba(145,190,255,.5);border-radius:14px}
-.photo-placeholder{z-index:1;padding:8px 13px;border-radius:20px;background:rgba(5,10,25,.75);border:1px dashed var(--cyan);color:#d7eaff;font-size:.8rem;text-align:center}
-.hobby-body{padding:20px}
-.hobby-body h3{margin:0 0 8px}
-@media(max-width:800px){.hobby-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.hobby-grid{grid-template-columns:1fr}}
+    <title>Muqtadal Anam | Personal Portfolio</title>
 
-.timeline{border-left:1px solid var(--line);padding-left:20px;margin-left:7px}
-.timeline-item{position:relative;padding:0 0 22px}
-.timeline-item:before{content:"";position:absolute;left:-26px;top:8px;width:11px;height:11px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-footer{text-align:center;color:#8799be;padding:35px 0;border-top:1px solid var(--line);font-size:.85rem}
-.small{font-size:.85rem;color:var(--muted)}
-#lang-en{display:none}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:50px;min-height:auto}.hero-visual{height:250px}.planet{width:145px;height:145px}.orbit{width:215px;height:215px}.planet:before{width:195px;left:-25px;top:52px}.project-grid{grid-template-columns:1fr 1fr}.nav-links{gap:10px;font-size:.78rem}.grid{grid-template-columns:1fr}}
-@media(max-width:520px){.nav-inner{flex-wrap:wrap}.nav-links{order:3;width:100%;justify-content:space-between;overflow:auto}.project-grid,.contact-grid{grid-template-columns:1fr}.hero-visual{height:220px}section{padding:45px 0}.card{padding:18px}}
-</style>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
 </head>
 <body>
-<nav><div class="container nav-inner"><div class="logo">Anam<span>.</span>Portofolio</div><div class="nav-links"><a href="#about">About</a><a href="#hobbies">Hobi</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><button onclick="toggleLang()" id="langBtn">ID / EN</button></div></nav>
-<main class="container">
-<div id="lang-id">
-<header class="hero">
-<div>
-<div class="eyebrow">WELCOME TO MY PORTOFOLIO </div>
-<h1>Hi,I'm<main></main>Muhammad<br>Muqtadal Anam</h1>
-<h2> Network Technician<br>Wi-Fi • Fiber Optik • Network</h2>
-<p>Menjelajahi dunia jaringan, satu koneksi dalam satu waktu. Ini adalah ruang untuk memperkenalkan diri, skill, pengalaman, dan proyek yang saya kerjakan.</p>
-<a class="btn" href="#projects">Jelajahi Proyek ↓</a> <a class="btn" href="#contact">Hubungi Saya</a>
-</div>
-<div class="hero-visual" aria-label="Ilustrasi planet dan orbit"><div class="orbit"></div><div class="planet"></div></div>
-</header>
-<section id="about"><div class="section-head"><div class="eyebrow">01 / TENTANG SAYA</div><h2>Profil Saya</h2><p>Perkenalan singkat perjalanan saya di dunia TKJ.</p></div><div class="card"><p>Saya merupakan siswa jurusan Teknik Komputer dan Jaringan di SMK Negeri 2 Kudus yang memiliki ketertarikan pada instalasi, pemeliharaan, dan troubleshooting jaringan. Selama PKL di CV Selaras Abadi Network, saya memperoleh pengalaman praktik dalam kegiatan aktivasi Wi-Fi, penanganan gangguan perangkat, serta pekerjaan kabel fiber optik.</p><p>Saya senang belajar hal teknis, bekerja mengikuti arahan, dan mendokumentasikan kegiatan. Saya ingin terus mengembangkan kompetensi agar dapat berkontribusi di bidang jaringan komputer.</p><span class="tag">SMK Negeri 2 Kudus</span><span class="tag">XII TKJ 1</span><span class="tag">Kudus, Indonesia</span></div></section>
-<section id="hobbies"><div class="section-head"><div class="eyebrow">02 / HOBBIES</div><h2>Hobi & Aktivitas</h2><p>Hal-hal yang saya sukai di luar kegiatan belajar dan dunia jaringan.</p></div><div class="hobby-grid">
-<article class="card hobby-card"><div class="hobby-photo"><span class="photo-placeholder">FOTO BASKET<br>DITAMBAHKAN NANTI</span></div><div class="hobby-body"><h3>Basket</h3><p>Saya senang bermain basket dan pernah mengikuti turnamen antar sekolah serta POPDA. Kegiatan ini melatih kerja sama tim, sportivitas, dan semangat untuk terus berkembang.</p></div></article>
-<article class="card hobby-card"><div class="hobby-photo"><span class="photo-placeholder">FOTO MUSIK / BAND<br>DITAMBAHKAN NANTI</span></div><div class="hobby-body"><h3>Musik</h3><p>Saya mengikuti kegiatan ekstrakurikuler band dan bermain gitar. Musik menjadi kegiatan yang saya sukai untuk mengekspresikan kreativitas serta belajar berkolaborasi dengan anggota band.</p></div></article>
-<article class="card hobby-card"><div class="hobby-photo"><span class="photo-placeholder">FOTO MENDAKI<br>DITAMBAHKAN NANTI</span></div><div class="hobby-body"><h3>Mendaki Gunung</h3><p>Saya memiliki hobi mendaki gunung dan menikmati suasana alam. Mendaki mengajarkan saya untuk menghargai proses, menjaga lingkungan, serta membangun ketekunan dan kebersamaan.</p></div></article>
-</div></section>
-<section id="skills"><div class="section-head"><div class="eyebrow">03 / SKILLS & TOOLS</div><h2>Peralatan & Kemampuan</h2><p>Level skill dapat diperbarui nanti sesuai kemampuan dan pengalaman.</p></div><div class="grid"><div class="card skill-list"><div class="skill"><strong>Wi-Fi Installation & Activation</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:55%"></i></div></div><div class="skill"><strong>Network Troubleshooting</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:45%"></i></div></div><div class="skill"><strong>Fiber Optic Work</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:50%"></i></div></div><div class="skill"><strong>MikroTik / Network Configuration</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:35%"></i></div></div><div class="skill"><strong>Technical Documentation</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:60%"></i></div></div></div><div class="card"><h3>Tools & Equipment</h3><p>Fusion splicer • Fiber cleaver • Fiber cleaning tools • Protection sleeve • Wi-Fi devices & adapters</p><h3 style="margin-top:22px">Soft Skills</h3><span class="tag">Teamwork</span><span class="tag">Attention to detail</span><span class="tag">Discipline</span><span class="tag">Willingness to learn</span><span class="tag">Communication</span></div></div></section>
-<section id="projects"><div class="section-head"><div class="eyebrow">04 / MISSION LOG</div><h2>Proyek & Dokumentasi</h2><p>Foto dan keterangan akan ditambahkan menyusul. Kartu ini disiapkan sebagai tempat dokumentasi.</p></div><div class="project-grid">
-<article class="card project-card"><div class="project-image"><span class="placeholder">FOTO MENYUSUL</span></div><div class="project-body"><div class="meta">MISSION 01 • [DURASI]</div><h3>Aktivasi Wi-Fi</h3><p>Membantu proses aktivasi layanan dan pemeriksaan perangkat/koneksi sesuai arahan teknisi.</p><details><summary>Lihat detail</summary><p><b>Masalah:</b> layanan perlu diaktifkan agar perangkat terhubung.</p><p><b>Peran:</b> membantu teknisi dan mengikuti proses aktivasi.</p><p><b>Hasil:</b> [keterangan hasil menyusul].</p></details></div></article>
-<article class="card project-card"><div class="project-image"><span class="placeholder">FOTO MENYUSUL</span></div><div class="project-body"><div class="meta">MISSION 02 • [DURASI]</div><h3>Penyambungan Fiber Optik</h3><p>Pengalaman membantu pekerjaan fiber optik dan proses penyambungan di bawah pengawasan teknisi.</p><details><summary>Lihat detail</summary><p><b>Masalah:</b> pekerjaan membutuhkan sambungan core yang rapi dan diperiksa.</p><p><b>Peran:</b> membantu persiapan, pembersihan, sleeve, dan penyambungan.</p><p><b>Hasil:</b> [keterangan hasil menyusul].</p></details></div></article>
-<article class="card project-card"><div class="project-image"><span class="placeholder">FOTO MENYUSUL</span></div><div class="project-body"><div class="meta">MISSION 03 • [DURASI]</div><h3>Troubleshooting Wi-Fi</h3><p>Membantu pengecekan perangkat dan penggantian adaptor saat terjadi gangguan koneksi.</p><details><summary>Lihat detail</summary><p><b>Masalah:</b> perangkat mengalami gangguan internet.</p><p><b>Peran:</b> membantu pemeriksaan dan mengikuti arahan penggantian adaptor.</p><p><b>Hasil:</b> [keterangan hasil menyusul].</p></details></div></article>
-</div></section>
-<section id="experience"><div class="section-head"><div class="eyebrow">05 / JOURNEY</div><h2>Pengalaman & Pendidikan</h2></div><div class="card timeline"><div class="timeline-item"><h3>Praktik Kerja Lapangan (PKL)</h3><p><b>CV Selaras Abadi Network</b> • Teknisi Jaringan</p><p class="small">11 Mei – 11 September 2026</p><p>Belajar melalui kegiatan lapangan, aktivasi Wi-Fi, penanganan gangguan perangkat, dan pekerjaan fiber optik.</p></div><div class="timeline-item"><h3>SMK Negeri 2 Kudus</h3><p>Teknik Komputer dan Jaringan (TKJ) • XII TKJ 1</p><p class="small">Tahun pendidikan: [akan dilengkapi]</p></div><div class="timeline-item"><h3>Prestasi / Sertifikat</h3><p>[Dokumentasi akan ditambahkan jika tersedia.]</p></div></div></section>
-<section id="contact"><div class="section-head"><div class="eyebrow">06 / TRANSMISSION</div><h2>Kontak</h2><p>Terbuka untuk kesempatan belajar dan pengalaman di bidang teknologi jaringan.</p></div><div class="contact-grid"><div class="card"><h3>Contact Coordinates</h3><p>Email: <a href="mailto:emailanda@example.com">[email akan ditambahkan]</a></p><p>GitHub / LinkedIn: [link menyusul]</p><p>Location: Kudus, Indonesia</p></div><div class="card"><h3>Portfolio Status</h3><p>Website ini masih dalam tahap pengembangan. Foto, keterangan proyek, link, dan kontak akan diperbarui kemudian.</p><p><span class="tag">ID / EN</span><span class="tag">Responsive</span><span class="tag">Space Theme</span></p></div></div></section>
-</div>
-<div id="lang-en">
-<header class="hero"><div><div class="eyebrow">DIGITAL PORTFOLIO • XII TKJ 1</div><h1>Muhammad<br>Muqtadal Anam</h1><h2>Aspiring Network Technician<br>Wi-Fi • Fiber Optics • Networking</h2><p>Exploring the world of networking, one connection at a time. This space introduces my profile, skills, experience, and projects.</p><a class="btn" href="#projects">Explore Projects ↓</a> <a class="btn" href="#contact">Contact Me</a></div><div class="hero-visual"><div class="orbit"></div><div class="planet"></div></div></header>
-<section id="about"><div class="section-head"><div class="eyebrow">01 / ABOUT ME</div><h2>Network Explorer Profile</h2><p>A brief introduction to my journey in Computer and Network Engineering.</p></div><div class="card"><p>I am a Computer and Network Engineering student at SMK Negeri 2 Kudus with an interest in network installation, maintenance, and troubleshooting. During my internship at CV Selaras Abadi Network, I gained practical exposure to Wi-Fi activation, device troubleshooting, and fiber-optic cable work.</p><p>I enjoy learning technical skills, following work instructions, and documenting activities. I aim to keep improving my competencies in computer networking.</p><span class="tag">SMK Negeri 2 Kudus</span><span class="tag">XII TKJ 1</span><span class="tag">Kudus, Indonesia</span></div></section>
-<section id="hobbies-en"><div class="section-head"><div class="eyebrow">02 / HOBBIES</div><h2>Hobbies & Activities</h2><p>Activities I enjoy outside school and networking.</p></div><div class="hobby-grid">
-<article class="card hobby-card"><div class="hobby-photo"><span class="photo-placeholder">BASKETBALL PHOTO<br>TO BE ADDED</span></div><div class="hobby-body"><h3>Basketball</h3><p>I enjoy playing basketball and have participated in inter-school tournaments and POPDA. It helps me develop teamwork, sportsmanship, and the motivation to keep improving.</p></div></article>
-<article class="card hobby-card"><div class="hobby-photo"><span class="photo-placeholder">MUSIC / BAND PHOTO<br>TO BE ADDED</span></div><div class="hobby-body"><h3>Music</h3><p>I participate in a band extracurricular activity and play guitar. Music is a way for me to express creativity and collaborate with other band members.</p></div></article>
-<article class="card hobby-card"><div class="hobby-photo"><span class="photo-placeholder">HIKING PHOTO<br>TO BE ADDED</span></div><div class="hobby-body"><h3>Mountain Hiking</h3><p>I enjoy hiking and experiencing nature. Hiking teaches me to appreciate the process, care for the environment, and develop perseverance and togetherness.</p></div></article>
-</div></section>
-<section id="skills"><div class="section-head"><div class="eyebrow">03 / SKILLS & TOOLS</div><h2>Equipment & Competencies</h2><p>Skill levels can be updated later to reflect actual experience.</p></div><div class="grid"><div class="card skill-list"><div class="skill"><strong>Wi-Fi Installation & Activation</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:55%"></i></div></div><div class="skill"><strong>Network Troubleshooting</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:45%"></i></div></div><div class="skill"><strong>Fiber Optic Work</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:50%"></i></div></div><div class="skill"><strong>MikroTik / Network Configuration</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:35%"></i></div></div><div class="skill"><strong>Technical Documentation</strong><span class="small">Level: —</span><div class="skillbar"><i style="--w:60%"></i></div></div></div><div class="card"><h3>Tools & Equipment</h3><p>Fusion splicer • Fiber cleaver • Fiber cleaning tools • Protection sleeve • Wi-Fi devices & adapters</p><h3 style="margin-top:22px">Soft Skills</h3><span class="tag">Teamwork</span><span class="tag">Attention to detail</span><span class="tag">Discipline</span><span class="tag">Willingness to learn</span><span class="tag">Communication</span></div></div></section>
-<section id="projects"><div class="section-head"><div class="eyebrow">04 / MISSION LOG</div><h2>Projects & Documentation</h2><p>Photos and captions will be added later. These cards are ready for project documentation.</p></div><div class="project-grid">
-<article class="card project-card"><div class="project-image"><span class="placeholder">PHOTO COMING SOON</span></div><div class="project-body"><div class="meta">MISSION 01 • [DURATION]</div><h3>Wi-Fi Activation</h3><p>Assisted with service activation and device/connection checks under technician guidance.</p><details><summary>View details</summary><p><b>Challenge:</b> the service needed activation for devices to connect.</p><p><b>Role:</b> assisted the technician and followed the activation process.</p><p><b>Result:</b> [details to be added].</p></details></div></article>
-<article class="card project-card"><div class="project-image"><span class="placeholder">PHOTO COMING SOON</span></div><div class="project-body"><div class="meta">MISSION 02 • [DURATION]</div><h3>Fiber-Optic Splicing</h3><p>Experience assisting with fiber-optic work and splicing under technician supervision.</p><details><summary>View details</summary><p><b>Challenge:</b> a neat splice was required and needed to be checked.</p><p><b>Role:</b> assisted with preparation, cleaning, sleeve, and splicing.</p><p><b>Result:</b> [details to be added].</p></details></div></article>
-<article class="card project-card"><div class="project-image"><span class="placeholder">PHOTO COMING SOON</span></div><div class="project-body"><div class="meta">MISSION 03 • [DURATION]</div><h3>Wi-Fi Troubleshooting</h3><p>Assisted in checking a device and replacing an adapter during a connection issue.</p><details><summary>View details</summary><p><b>Challenge:</b> the device had an internet connection issue.</p><p><b>Role:</b> assisted with checks and followed the adapter replacement instructions.</p><p><b>Result:</b> [details to be added].</p></details></div></article>
-</div></section>
-<section id="experience"><div class="section-head"><div class="eyebrow">05 / JOURNEY</div><h2>Experience & Education</h2></div><div class="card timeline"><div class="timeline-item"><h3>Internship / Work Placement</h3><p><b>CV Selaras Abadi Network</b> • Network Technician</p><p class="small">11 May – 11 September 2026</p><p>Learned through field activities, Wi-Fi activation, device troubleshooting, and fiber-optic tasks.</p></div><div class="timeline-item"><h3>SMK Negeri 2 Kudus</h3><p>Computer and Network Engineering (TKJ) • XII TKJ 1</p><p class="small">Education years: [to be added]</p></div><div class="timeline-item"><h3>Achievements / Certificates</h3><p>[Documentation will be added if available.]</p></div></div></section>
-<section id="contact"><div class="section-head"><div class="eyebrow">06 / TRANSMISSION</div><h2>Contact</h2><p>Open to learning opportunities and experiences in networking.</p></div><div class="contact-grid"><div class="card"><h3>Contact Coordinates</h3><p>Email: [to be added]</p><p>GitHub / LinkedIn: [link coming soon]</p><p>Location: Kudus, Indonesia</p></div><div class="card"><h3>Portfolio Status</h3><p>This website is under development. Project photos, captions, links, and contact details will be updated later.</p><p><span class="tag">ID / EN</span><span class="tag">Responsive</span><span class="tag">Space Theme</span></p></div></div></section>
-</div>
-</main>
-<footer>© 2026 Muhammad Muqtadal Anam • Made among the stars ✦</footer>
-<script>
-function toggleLang(){const id=document.getElementById('lang-id'),en=document.getElementById('lang-en');const isId=id.style.display!=='none';id.style.display=isId?'none':'block';en.style.display=isId?'block':'none';document.getElementById('langBtn').textContent=isId?'EN / ID':'ID / EN';window.scrollTo({top:0,behavior:'smooth'});}
-</script>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                Muqtadal Anam <span>Portofolio.</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#journey">Journey</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <p class="hero-subtitle">
+                WELCOME TO MY PERSONAL PORTFOLIO
+            </p>
+
+            <h1>
+                MUQTADAL<br>
+                <span>ANAM.</span>
+            </h1>
+
+            <p class="hero-description">
+                Student of Computer and Network Engineering.
+                Exploring Technology, Nature, and New Experiences.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#about" class="btn primary">
+                    Explore My Profile
+                </a>
+
+                <a href="#journey" class="btn secondary">
+                    My Mountain Journey
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>SCROLL TO EXPLORE</span>
+            <span class="line"></span>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about section" id="about">
+
+        <div class="section-heading">
+            <span>GET TO KNOW ME</span>
+            <h2>About <span>Me</span></h2>
+        </div>
+
+        <div class="about-container">
+
+            <div class="about-image">
+                <img src="images/profil.jpg" alt="Foto Muhammad Muqtadal Anam">
+            </div>
+
+            <div class="about-text">
+
+                <h3>Hello, I'm Muqtadal Anam</h3>
+
+                <p>
+                    Saya adalah siswa Teknik Komputer dan Jaringan
+                    di SMK Negeri 2 Kudus yang memiliki ketertarikan
+                    pada bidang teknologi informasi, komputer,
+                    dan jaringan internet.
+                </p>
+
+                <p>
+                    Saya memiliki pengalaman Praktik Kerja Lapangan
+                    di CV Selaras Abadi Network sebagai teknisi jaringan.
+                    Dari pengalaman tersebut, saya mempelajari instalasi
+                    jaringan internet, penanganan gangguan fiber optik,
+                    serta proses penyambungan kabel.
+                </p>
+
+                <p>
+                    Di luar dunia teknologi, saya menyukai kegiatan
+                    pendakian gunung, bermain basket, dan bermusik.
+                    Saya percaya bahwa setiap pengalaman merupakan
+                    kesempatan untuk belajar dan berkembang.
+                </p>
+
+                <div class="personal-info">
+
+                    <div>
+                        <span>Nama</span>
+                        <p>Muhammad Muqtadal Anam</p>
+                    </div>
+
+                    <div>
+                        <span>Sekolah</span>
+                        <p>SMK Negeri 2 Kudus</p>
+                    </div>
+
+                    <div>
+                        <span>Jurusan</span>
+                        <p>Teknik Komputer dan Jaringan</p>
+                    </div>
+
+                    <div>
+                        <span>Bidang</span>
+                        <p>Network Technician</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+    <section class="skills section" id="skills">
+
+        <div class="section-heading">
+            <span>WHAT I CAN DO</span>
+            <h2>My <span>Skills</span></h2>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <div class="skill-icon">01</div>
+                <h3>Networking</h3>
+                <p>
+                    Dasar jaringan komputer, konfigurasi IP,
+                    subnetting, dan konfigurasi MikroTik.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">02</div>
+                <h3>Fiber Optic</h3>
+                <p>
+                    Instalasi kabel fiber optik, pemeriksaan
+                    gangguan, OTDR, dan Fusion Splicer.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">03</div>
+                <h3>Computer</h3>
+                <p>
+                    Pemahaman dasar komputer, instalasi
+                    sistem operasi, dan troubleshooting.
+                </p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">04</div>
+                <h3>Teamwork</h3>
+                <p>
+                    Mampu bekerja sama, berkomunikasi,
+                    dan belajar dalam lingkungan kerja.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECT SECTION -->
+    <section class="projects section" id="projects">
+
+        <div class="section-heading">
+            <span>MY RECENT WORK</span>
+            <h2>My <span>Projects</span></h2>
+        </div>
+
+        <div class="project-container">
+
+            <div class="project-card">
+                <img src="images/project1.jpg" alt="Aktivasi jaringan internet">
+
+                <div class="project-info">
+                    <span>NETWORKING</span>
+                    <h3>Internet Installation</h3>
+                    <p>
+                        Kegiatan instalasi jaringan internet
+                        pada pelanggan baru menggunakan
+                        kabel fiber optik.
+                    </p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/project2.jpg" alt="Perbaikan fiber optik">
+
+                <div class="project-info">
+                    <span>FIBER OPTIC</span>
+                    <h3>Fiber Optic Repair</h3>
+                    <p>
+                        Pemeriksaan titik gangguan menggunakan
+                        OTDR dan penyambungan kembali kabel
+                        fiber optik.
+                    </p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="images/project3.jpg" alt="Praktik jaringan">
+
+                <div class="project-info">
+                    <span>NETWORKING</span>
+                    <h3>Network Configuration</h3>
+                    <p>
+                        Praktik konfigurasi jaringan komputer,
+                        pengalamatan IP, dan MikroTik.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="experience section" id="experience">
+
+        <div class="section-heading">
+            <span>MY EXPERIENCE</span>
+            <h2>My <span>Experience</span></h2>
+        </div>
+
+        <div class="experience-box">
+
+            <div class="experience-date">
+                PKL
+            </div>
+
+            <div class="experience-content">
+                <h3>CV Selaras Abadi Network</h3>
+
+                <span>Network Technician</span>
+
+                <p>
+                    Melaksanakan Praktik Kerja Lapangan
+                    dengan mempelajari pekerjaan teknisi jaringan.
+                    Kegiatan meliputi instalasi jaringan internet,
+                    penarikan kabel fiber optik, pemeriksaan
+                    gangguan, serta penyambungan kabel.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOUNTAIN JOURNEY -->
+    <section class="journey section" id="journey">
+
+        <div class="section-heading">
+            <span>BEYOND THE LIMIT</span>
+            <h2>My Mountain <span>Journey</span></h2>
+        </div>
+
+        <p class="journey-description">
+            Mountains are my place to learn, explore,
+            and discover new experiences.
+        </p>
+
+        <div class="mountain-container">
+
+            <div class="mountain-card">
+                <img src="images/sumbing.jpg" alt="Gunung Sumbing">
+                <div class="mountain-info">
+                    <span>01 / CENTRAL JAVA</span>
+                    <h3>Mount Sumbing</h3>
+                </div>
+            </div>
+
+            <div class="mountain-card">
+                <img src="images/sindoro.jpg" alt="Gunung Sindoro">
+                <div class="mountain-info">
+                    <span>02 / CENTRAL JAVA</span>
+                    <h3>Mount Sindoro</h3>
+                </div>
+            </div>
+
+            <div class="mountain-card">
+                <img src="images/merbabu.jpg" alt="Gunung Merbabu">
+                <div class="mountain-info">
+                    <span>03 / CENTRAL JAVA</span>
+                    <h3>Mount Merbabu</h3>
+                </div>
+            </div>
+
+            <div class="mountain-card">
+                <img src="images/lawu.jpg" alt="Gunung Lawu">
+                <div class="mountain-info">
+                    <span>04 / CENTRAL JAVA</span>
+                    <h3>Mount Lawu</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="journey-quote">
+            <h3>"The mountains are calling, and I must go."</h3>
+            <p>Every journey teaches me something new.</p>
+        </div>
+
+    </section>
+
+
+    <!-- HOBBIES -->
+    <section class="hobbies section">
+
+        <div class="section-heading">
+            <span>MY INTERESTS</span>
+            <h2>Beyond <span>Technology</span></h2>
+        </div>
+
+        <div class="hobby-container">
+
+            <div class="hobby-card">
+                <span>01</span>
+                <h3>Hiking</h3>
+                <p>Exploring nature and climbing mountains.</p>
+            </div>
+
+            <div class="hobby-card">
+                <span>02</span>
+                <h3>Basketball</h3>
+                <p>Learning teamwork through sports.</p>
+            </div>
+
+            <div class="hobby-card">
+                <span>03</span>
+                <h3>Music</h3>
+                <p>Playing guitar and developing creativity.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+
+        <div class="section-heading">
+            <span>GET IN TOUCH</span>
+            <h2>Contact <span>Me</span></h2>
+        </div>
+
+        <div class="contact-content">
+
+            <h3>Let's Connect!</h3>
+
+            <p>
+                Terima kasih telah mengunjungi website
+                portofolio saya. Saya terbuka untuk belajar,
+                berbagi pengalaman, dan membangun koneksi baru.
+            </p>
+
+            <a href="https://google.com" target="_blank">
+  Chat via Gmail
+</a>
+
+
+                Send Me an Email
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h3>MUQTADAL <span>ANAM.</span></h3>
+
+        <p>
+            Designed with passion, inspired by mountains.
+        </p>
+
+        <p class="copyright">
+            © 2026 Muhammad Muqtadal Anam.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
 </body>
 </html>
